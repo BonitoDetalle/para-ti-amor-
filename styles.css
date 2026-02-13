@@ -1,0 +1,161 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#24060f,#520d26,#9b1c44);
+overflow:hidden;
+color:white;
+}
+
+/* tarjetas */
+.card{
+position:absolute;
+max-width:520px;
+width:90%;
+padding:40px;
+border-radius:25px;
+text-align:center;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(30px);
+box-shadow:0 40px 100px rgba(0,0,0,0.6);
+animation:entrada 1s ease;
+}
+
+.hidden{display:none;}
+
+@keyframes entrada{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;}
+}
+
+/* acceso */
+.icono{
+font-size:55px;
+margin-bottom:15px;
+animation:latido 2s infinite;
+}
+
+@keyframes latido{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.15);}
+}
+
+input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:15px;
+margin:20px 0;
+font-size:16px;
+background:rgba(255,255,255,0.15);
+color:white;
+}
+
+button{
+background:linear-gradient(45deg,#ff2e75,#ff6aa3);
+color:white;
+border:none;
+padding:14px 25px;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+font-size:16px;
+}
+
+button:hover{transform:scale(1.08);}
+
+/* SOBRE REAL */
+.sobre{
+width:300px;
+height:190px;
+margin:auto;
+position:relative;
+cursor:pointer;
+perspective:1000px;
+}
+
+.cuerpo{
+width:100%;
+height:100%;
+background:#fdf5ea;
+border-radius:8px;
+box-shadow:0 30px 60px rgba(0,0,0,0.5);
+}
+
+.solapa{
+position:absolute;
+top:0;
+width:100%;
+height:100%;
+background:#f3e2c8;
+clip-path:polygon(0 0,100% 0,50% 65%);
+transform-origin:top;
+transition:1s;
+}
+
+.abierto .solapa{transform:rotateX(180deg);}
+
+.sello{
+position:absolute;
+top:45%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:36px;
+}
+
+/* carta elegante */
+.carta{
+background:#fff0f6;
+color:#6a002b;
+border:3px solid #ff5c8a;
+box-shadow:0 0 25px rgba(255,0,120,0.4),
+0 30px 80px rgba(0,0,0,0.5);
+animation:latidoCarta 3s infinite;
+}
+
+@keyframes latidoCarta{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.02);}
+}
+
+/* corazones fondo */
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+}
+
+.hearts span{
+position:absolute;
+bottom:-50px;
+font-size:26px;
+animation:subir linear infinite;
+opacity:0.4;
+}
+
+@keyframes subir{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+/* corazones carta */
+.hearts-carta{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.hearts-carta span{
+position:absolute;
+font-size:45px;
+animation:explode 1.6s ease forwards;
+}
+
+@keyframes explode{
+from{transform:translate(-50%,-50%) scale(0);}
+to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0;}
+}
